@@ -35,8 +35,11 @@
     header p { margin: 6px 0 0; font-size: 12px; opacity: .92; word-break: break-all; }
     .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 639px) { .cards .card:last-child { grid-column: 1 / -1; } }
-    @media (min-width: 640px) and (max-width: 879px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 880px) { .cards { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 640px) and (max-width: 879px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .cards .card:last-child { grid-column: 1 / -1; }
+    }
+    @media (min-width: 880px) { .cards { grid-template-columns: repeat(4, 1fr); } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -143,6 +146,8 @@
       <div class="card"><div class="label">今日电费</div><div class="value" id="c-today">–</div><div class="hint" id="c-today-recharge"></div></div>
       <div class="card"><div class="label">当月电费</div><div class="value" id="c-month">–</div><div class="hint" id="c-month-recharge"></div></div>
       <div class="card"><div class="label">平均每日电费</div><div class="value" id="c-avg">–</div></div>
+      <div class="card"><div class="label">本月充值</div><div class="value" id="c-recharge-month">–</div></div>
+      <div class="card"><div class="label">累计充值</div><div class="value" id="c-recharge-total">–</div></div>
     </section>
 
     <section class="panel">
@@ -401,6 +406,7 @@
         remainingMoney: Number(r.remainingMoney),
         consumedCost: Number(r.consumedCost) || 0,
         recharged: !!r.recharged,
+        rechargeNet: Number(r.rechargeNet) || 0,
       })).filter(r => !isNaN(r.remainingMoney));
     }
 
@@ -454,6 +460,13 @@
       const monthCost = byMonth[monthKey] ? byMonth[monthKey].cost : 0;
       document.getElementById("c-month").innerHTML = `${fmt(monthCost)}<small>元</small>`;
       document.getElementById("c-month-recharge").textContent = byMonth[monthKey] && byMonth[monthKey].recharged ? "本月有充值（已按到账额反推）" : "";
+
+      // 充值金额统一按到账额统计（rechargeNet）；"本月"与上方卡片的归属月口径一致
+      const sumRecharge = (list) => Math.round(list.reduce((s, r) => s + r.rechargeNet, 0) * 100) / 100;
+      const monthRecharge = sumRecharge(recs.filter(r => r.recharged && r.day.slice(0, 7) === monthKey));
+      const totalRecharge = sumRecharge(recs.filter(r => r.recharged));
+      document.getElementById("c-recharge-month").innerHTML = `${fmt(monthRecharge)}<small>元</small>`;
+      document.getElementById("c-recharge-total").innerHTML = `${fmt(totalRecharge)}<small>元</small>`;
 
       const avg = dailyCost.length ? dailyCost.reduce((a, b) => a + b, 0) / dailyCost.length : 0;
       document.getElementById("c-avg").innerHTML = `${fmt(avg)}<small>元</small>`;
