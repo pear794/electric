@@ -26751,10 +26751,10 @@
     {
       "date": "2026-12-06",
       "day": "2026-12-06",
-      "time": "23:00",
+      "time": "23:02",
       "ts": "2026-12-06 23:00",
-      "remainingKwh": 59.31,
-      "remainingMoney": 59.31,
+      "remainingKwh": 59.3,
+      "remainingMoney": 59.3,
       "consumedKwh": 0.24,
       "consumedCost": 0.24,
       "recharged": false,
