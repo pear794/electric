@@ -29317,6 +29317,18 @@
       "consumedCost": 0.88,
       "recharged": false,
       "topup": 0
+    },
+    {
+      "date": "2026-12-17",
+      "day": "2026-12-16",
+      "time": "00:02",
+      "ts": "2026-12-17 00:02",
+      "remainingKwh": 85.84,
+      "remainingMoney": 85.84,
+      "consumedKwh": 0.11,
+      "consumedCost": 0.11,
+      "recharged": false,
+      "topup": 0
     }
   ]
 }
