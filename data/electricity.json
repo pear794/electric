@@ -33663,6 +33663,18 @@
       "consumedCost": 0.23,
       "recharged": false,
       "topup": 0
+    },
+    {
+      "date": "2027-01-01",
+      "day": "2027-01-01",
+      "time": "18:00",
+      "ts": "2027-01-01 18:00",
+      "remainingKwh": 38.02,
+      "remainingMoney": 38.02,
+      "consumedKwh": 0.36,
+      "consumedCost": 0.36,
+      "recharged": false,
+      "topup": 0
     }
   ]
 }
