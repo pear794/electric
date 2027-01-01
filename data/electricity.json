@@ -33711,6 +33711,18 @@
       "consumedCost": 0.38,
       "recharged": false,
       "topup": 0
+    },
+    {
+      "date": "2027-01-01",
+      "day": "2027-01-01",
+      "time": "22:04",
+      "ts": "2027-01-01 22:04",
+      "remainingKwh": 35.68,
+      "remainingMoney": 35.68,
+      "consumedKwh": 0.43,
+      "consumedCost": 0.43,
+      "recharged": false,
+      "topup": 0
     }
   ]
 }
